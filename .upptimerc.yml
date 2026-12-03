@@ -1,0 +1,89 @@
+# PanoIO durum sayfası (status.panoio.com). Kontroller GitHub Actions'ta 5 dakikada bir çalışır; PanoIO sunucusunun dışındadır.
+owner: ozgurdenizozz
+repo: panoio-status
+
+sites:
+  - name: Uygulama
+    # Büyük yayından sonra /api/status ve '"status":"ok"' ile değiştirilecek (prod'da henüz yok).
+    url: https://app.panoio.com/api/health
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: '"ok":true'
+    maxResponseTime: 5000
+  - name: Mesaj alımı (Meta)
+    url: https://app.panoio.com/webhooks/meta
+    # Doğrulama jetonu olmadan 403 döner; 5xx ya da zaman aşımı aksamadır.
+    expectedStatusCodes:
+      - 403
+    maxResponseTime: 5000
+  - name: Web sitesi
+    url: https://panoio.com
+    maxResponseTime: 5000
+
+status-website:
+  cname: status.panoio.com
+  name: PanoIO Durum
+  logoUrl: https://panoio.com/favicon.svg
+  favicon: https://panoio.com/favicon.svg
+  faviconSvg: https://panoio.com/favicon.svg
+  theme: light
+  introTitle: "PanoIO sistem durumu"
+  introMessage: "Uygulama, mesaj alımı ve web sitesinin anlık durumu. Kontroller PanoIO sunucusunun dışından, 5 dakikada bir yapılır. Planlı bakımlar ve olaylar burada duyurulur. Destek: [info@panoio.com](mailto:info@panoio.com)"
+  navbar:
+    - title: Durum
+      href: /
+    - title: panoio.com
+      href: https://panoio.com
+    - title: Güvenlik
+      href: https://panoio.com/guvenlik.html
+
+i18n:
+  locale: tr-TR
+  activeIncidents: Süren olaylar
+  allSystemsOperational: Bütün sistemler çalışıyor
+  incidentReport: "Olay #$NUMBER raporu →"
+  activeIncidentSummary: "$DATE tarihinde açıldı, $POSTS güncelleme"
+  incidentTitle: Olay $NUMBER ayrıntıları
+  incidentDetails: Olay ayrıntıları
+  incidentFixed: Giderildi
+  incidentOngoing: Sürüyor
+  incidentOpenedAt: Açılış
+  incidentClosedAt: Kapanış
+  incidentViewOnGitHub: GitHub'da görüntüle ve takip et
+  incidentCommentSummary: "$DATE · $AUTHOR"
+  incidentBack: ← Bütün olaylar
+  pastIncidents: Geçmiş olaylar
+  pastIncidentsResolved: "$MINUTES dakikada giderildi, $POSTS güncelleme"
+  liveStatus: Anlık durum
+  overallUptime: "Toplam erişilebilirlik: $UPTIME"
+  overallUptimeTitle: Toplam erişilebilirlik
+  averageResponseTime: "Ortalama yanıt süresi: $TIMEms"
+  averageResponseTimeTitle: Ortalama yanıt
+  sevelDayResponseTime: 7 günlük yanıt süresi
+  responseTimeMs: Yanıt süresi (ms)
+  up: Çalışıyor
+  down: Erişilemiyor
+  degraded: Yavaş
+  ms: ms
+  loading: Yükleniyor
+  navGitHub: GitHub
+  footer: "Bu sayfa [açık kaynak]($REPO) [Upptime](https://upptime.js.org) ile çalışır."
+  errorTitle: Bir hata oluştu
+  errorIntro: Son durum bilgisi alınamadı.
+  errorText: Birkaç dakika sonra yeniden deneyin.
+  errorHome: Ana sayfaya dön
+  pastScheduledMaintenance: Geçmiş planlı bakımlar
+  scheduledMaintenance: Planlı bakım
+  scheduledMaintenanceSummaryStarted: "$DATE tarihinde başladı, $DURATION dakika"
+  scheduledMaintenanceSummaryStarts: "$DATE tarihinde başlayacak, $DURATION dakika"
+  startedAt: Başlangıç
+  startsAt: Başlayacak
+  duration: Süre
+  durationMin: $DURATION dakika
+  incidentCompleted: Tamamlandı
+  incidentScheduled: Planlandı
+  duration24H: 24 sa
+  duration7D: 7 gün
+  duration30D: 30 gün
+  duration1Y: 1 yıl
+  durationAll: tümü
