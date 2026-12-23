@@ -1,7 +1,7 @@
 [
   {
     "name": "Uygulama",
-    "url": "https://app.panoio.com/api/health",
+    "url": "https://app.panoio.com/api/status",
     "icon": "https://icons.duckduckgo.com/ip3/app.panoio.com.ico",
     "slug": "uygulama",
     "status": "up",
@@ -10,11 +10,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 430,
-    "timeDay": 532,
-    "timeWeek": 435,
-    "timeMonth": 430,
-    "timeYear": 430,
+    "time": 436,
+    "timeDay": 542,
+    "timeWeek": 449,
+    "timeMonth": 436,
+    "timeYear": 436,
     "dailyMinutesDown": {}
   },
   {
@@ -28,11 +28,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 406,
-    "timeDay": 491,
-    "timeWeek": 410,
-    "timeMonth": 406,
-    "timeYear": 406,
+    "time": 410,
+    "timeDay": 499,
+    "timeWeek": 422,
+    "timeMonth": 410,
+    "timeYear": 410,
     "dailyMinutesDown": {}
   },
   {
@@ -46,11 +46,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 665,
-    "timeDay": 823,
-    "timeWeek": 674,
-    "timeMonth": 665,
-    "timeYear": 665,
+    "time": 675,
+    "timeDay": 847,
+    "timeWeek": 703,
+    "timeMonth": 675,
+    "timeYear": 675,
     "dailyMinutesDown": {}
   }
 ]
